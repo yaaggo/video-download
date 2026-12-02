@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import { mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
-import { buildDownloadArgs, pickHeights } from './formats.js';
+import { buildDownloadArgs, pickHeights, ENCODING } from './formats.js';
 
 const ENV = { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' };
 
@@ -40,7 +40,7 @@ export function friendlyError(stderr = '') {
 export function createYtdlp({ bin = 'yt-dlp', tmpRoot }) {
   return {
     async getInfo(url) {
-      const out = await run(bin, ['-J', '--no-playlist', '--no-warnings', url]);
+      const out = await run(bin, [...ENCODING, '-J', '--no-playlist', '--no-warnings', url]);
       const info = JSON.parse(out);
       return {
         title: info.title, thumbnail: info.thumbnail, duration: info.duration ?? null,

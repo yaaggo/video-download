@@ -40,6 +40,12 @@ test('mp3 args extract audio at bitrate', () => {
   assert.match(s, /--no-playlist/);
 });
 
+test('yt-dlp output is forced to utf-8 (accented titles on Windows)', () => {
+  for (const format of ['mp3', 'mp4']) {
+    assert.match(buildDownloadArgs({ format, quality: 192, outDir: 'x' }).join(' '), /--encoding utf-8/);
+  }
+});
+
 test('isValidRequest', () => {
   assert.ok(isValidRequest({ format: 'mp3', quality: 320 }));
   assert.ok(isValidRequest({ format: 'mp4', quality: 720 }));

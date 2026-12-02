@@ -8,8 +8,11 @@ export function isValidRequest({ format, quality } = {}) {
   return false;
 }
 
+// yt-dlp.exe writes to pipes in the Windows code page unless told otherwise.
+export const ENCODING = ['--encoding', 'utf-8'];
+
 const COMMON = [
-  '--no-playlist', '--no-warnings', '--newline', '--progress',
+  ...ENCODING, '--no-playlist', '--no-warnings', '--newline', '--progress',
   '--progress-template', 'download:PROG %(progress._percent_str)s',
   '--print', 'after_move:FILE %(filepath)s',
   '--windows-filenames', '--trim-filenames', '120',

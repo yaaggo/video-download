@@ -74,10 +74,13 @@ export function createApp({ password, allowedOrigins = [], ytdlp, ttlMs = 30 * 6
   }
 
   async function sendFile(res, job) {
-    const name = path.basename(job.filePath);
+    const name = path.basename(job.filePath).normalize('NFC');
     const ext = path.extname(name).toLowerCase();
     let size;
-    try { size = (await stat(job.filePath)).size; } catch { return json(res, 404, { error: 'Arquivo não encontrado.' }); }
+    try { size = (await stat(job.filePath)).size; } catch {
+      Promise.resolve(ytdlp.cleanup(job)).catch(() => {});
+      return json(res, 404, { error: 'Arquivo não encontrado.' });
+    }
     const ascii = name.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '_');
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
