@@ -30,7 +30,8 @@ Teste:
 cd server; npm test; .\start.ps1
 ```
 
-Para iniciar sozinho ao entrar no Windows: `.\start.ps1 -Install`.
+Para iniciar escondido ao entrar no Windows: `.\start.ps1 -Install`. Ele fica nos ícones ocultos
+da barra de tarefas (clique direito: Abrir site, Ver log, Reiniciar servidor, Desligar).
 
 ## 2. Expor o servidor (Tailscale Funnel)
 
